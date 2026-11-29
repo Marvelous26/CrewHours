@@ -7,7 +7,7 @@ public class Reports {
 	//shows total hours per workerfor 1 week
 	public static void  weeklyReport(Scanner  input ) {
 		System.out.print("Week ending (MM/DD/YYYY) : ");
-		String week = input.nextLine();
+		String week = input.nextLine().trim();
 
 		ArrayList<TimeEntry> entries = TimesheetFile.loadAll();   // read everything saved
         	ArrayList<String> workers = new ArrayList<>();            // each worker's name, once
@@ -44,7 +44,7 @@ public class Reports {
 // Shows total hours per client for one week (for invoices)
 public static void clientReport(Scanner input) {
         System.out.print("Week ending (MM/DD/YYYY): ");
-        String week = input.nextLine();
+        String week = input.nextLine().trim();
 
         ArrayList<TimeEntry> entries = TimesheetFile.loadAll();
         ArrayList<String> clients = new ArrayList<>();            // each client's name, once

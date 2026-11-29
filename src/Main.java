@@ -29,26 +29,61 @@ public class Main {
                 	System.out.println("Goodbye!");
             	} else {
                 	System.out.println("Please type 1, 2, 3, or 4.");
-            }
-        }
+        	}
+	}
         input.close();                            // done reading input
     }
     // Asks for the 4 values, makes a TimeEntry, and saves it to the file
 public static void addEntry(Scanner input) {
-	System.out.print("Worker name: ");
-        String worker = input.nextLine();
-
-	System.out.print("Client or jobsite: ");
-        String client = input.nextLine();
-
-        System.out.print("Week ending (MM/DD/YYYY): ");
-        String weekEnding = input.nextLine();
-
-        System.out.print("Total hours that week: ");
-        double hours = Double.parseDouble(input.nextLine());   // read as text, then turn into a number
+	String worker = askText(input, "Worker name: ");
+       	String client = askText(input, "Client or jobsite: ");
+       	String weekEnding = askWeek(input);
+       	double hours = askHours(input);
 
         TimeEntry entry = new TimeEntry(worker, client, weekEnding, hours);   // build the row
         TimesheetFile.save(entry);                                            // save it to the CSV
         System.out.println("Saved: " + entry.toCsvLine());                    // show what was saved
+}
+
+    // Asks a question until the answer is valid: not empty and no commas
+public static String askText(Scanner input, String question) {
+	while (true) {                                    // keep asking until we return
+        	System.out.print(question);
+           	String answer = input.nextLine().trim();      // trim() removes extra spaces at the start and end
+            	if (answer.isEmpty()) {
+                	System.out.println("This can't be empty. Try again.");
+            	} else if (answer.contains(",")) {
+                	System.out.println("Please don't use commas (they separate columns in the file).");
+            	} else {
+                	return answer;                            // valid → leave the loop
+            		}
+       	}
+    }
+
+    // Asks for the week ending date until it looks like MM/DD/YYYY
+public static String askWeek(Scanner input) {
+        while (true) {
+            String week = askText(input, "Week ending (MM/DD/YYYY): ");
+            if (week.matches("\\d{2}/\\d{2}/\\d{4}")) {   // 2 digits / 2 digits / 4 digits
+                return week;
+            }
+            System.out.println("Please use MM/DD/YYYY, like 11/22/2026.");
+        }
+    }
+
+    // Asks for hours until the answer is a number from 0 to 168
+public static double askHours(Scanner input) {
+        while (true) {
+            System.out.print("Total hours that week: ");
+            try {
+                double hours = Double.parseDouble(input.nextLine().trim());
+                if (hours >= 0 && hours <= 168) {         // 168 = every hour in a week
+                    return hours;
+                }
+                System.out.println("Hours must be between 0 and 168.");
+            } catch (NumberFormatException e) {           // they typed something that isn't a number
+                System.out.println("Please type a number, like 40 or 37.5.");
+            }
+        }
     }
 }
