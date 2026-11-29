@@ -21,9 +21,9 @@ public class Main {
        if (choice.equals("1")) {
                 addEntry(input);                  // run the method below
       		} else if (choice.equals("2")) {
-                	System.out.println("Weekly report coming soon.");
+			Reports.weeklyReport(input);
             	} else if (choice.equals("3")) {
-                	System.out.println("Client report coming soon.");
+			Reports.clientReport(input);
             	} else if (choice.equals("4")) {
                 	running = false;                  // ends the while loop
                 	System.out.println("Goodbye!");
